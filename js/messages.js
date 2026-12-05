@@ -31,7 +31,7 @@ const showUploadMessage = (type) => {
 
 const showGalleryError = () => {
   const message = document.createElement('p');
-  message.className = 'gallery-error';
+  message.className = 'gallery-error data-error';
   message.setAttribute('role', 'alert');
   message.textContent = 'Не удалось загрузить фотографии. Обновите страницу и попробуйте снова.';
   document.querySelector('.pictures').prepend(message);

@@ -13,6 +13,28 @@ const closeButton = form.querySelector('.img-upload__cancel');
 const submitButton = form.querySelector('.img-upload__submit');
 const hashtagsInput = form.querySelector('.text__hashtags');
 const descriptionInput = form.querySelector('.text__description');
+const preview = form.querySelector('.img-upload__preview img');
+const effectPreviews = form.querySelectorAll('.effects__preview');
+const defaultPreview = preview.getAttribute('src');
+let previewUrl;
+
+const resetPreview = () => {
+  if (previewUrl) {
+    preview.src = defaultPreview;
+    effectPreviews.forEach((effectPreview) => effectPreview.style.removeProperty('background-image'));
+    URL.revokeObjectURL(previewUrl);
+    previewUrl = undefined;
+  }
+};
+
+const showPreview = (file) => {
+  resetPreview();
+  previewUrl = URL.createObjectURL(file);
+  preview.src = previewUrl;
+  effectPreviews.forEach((effectPreview) => {
+    effectPreview.style.backgroundImage = `url("${previewUrl}")`;
+  });
+};
 
 const pristine = new window.Pristine(form, {
   classTo: 'img-upload__field-wrapper',
@@ -44,6 +66,7 @@ const closeForm = () => {
   document.body.classList.remove('modal-open');
   document.removeEventListener('keydown', onDocumentKeydown);
   form.reset();
+  resetPreview();
   resetImageEffects();
   pristine.reset();
 };
@@ -56,7 +79,9 @@ function onDocumentKeydown(evt) {
 }
 
 fileInput.addEventListener('change', () => {
-  if (fileInput.files.length) {
+  const [file] = fileInput.files;
+  if (file) {
+    showPreview(file);
     overlay.classList.remove('hidden');
     document.body.classList.add('modal-open');
     document.addEventListener('keydown', onDocumentKeydown);

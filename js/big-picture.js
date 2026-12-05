@@ -5,7 +5,7 @@ const image = bigPicture.querySelector('.big-picture__img img');
 const caption = bigPicture.querySelector('.social__caption');
 const likesCount = bigPicture.querySelector('.likes-count');
 const commentCount = bigPicture.querySelector('.comments-count');
-const commentCounter = bigPicture.querySelector('.social__comment-count');
+const shownCommentCount = bigPicture.querySelector('.social__comment-shown-count');
 const commentList = bigPicture.querySelector('.social__comments');
 const commentTemplate = commentList.querySelector('.social__comment').cloneNode(true);
 const moreComments = bigPicture.querySelector('.comments-loader');
@@ -30,7 +30,7 @@ const showMoreComments = () => {
   commentList.append(...batch.map(createComment));
   shownComments += batch.length;
 
-  commentCounter.firstChild.textContent = `${shownComments} из `;
+  shownCommentCount.textContent = shownComments;
   moreComments.classList.toggle('hidden', shownComments >= currentComments.length);
 };
 
@@ -56,7 +56,6 @@ const openPicture = ({url, description, likes, comments}) => {
   currentComments = comments;
   shownComments = 0;
   commentList.replaceChildren();
-  commentCounter.classList.remove('hidden');
   showMoreComments();
   bigPicture.classList.remove('hidden');
   document.body.classList.add('modal-open');
