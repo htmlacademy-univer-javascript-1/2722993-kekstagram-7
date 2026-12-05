@@ -1395,3 +1395,10 @@ main {
 .hidden {
   display: none;
 }
+
+.img-upload__field-error {
+  margin-top: 4px;
+  color: #ff7676;
+  font-size: 14px;
+  line-height: 1.4;
+}
