@@ -1,3 +1,5 @@
+import {resetImageEffects} from './image-effects.js';
+
 const MAX_HASHTAGS = 5;
 const MAX_DESCRIPTION_LENGTH = 140;
 const HASHTAG_PATTERN = /^#[\p{L}\p{N}]{1,19}$/u;
@@ -39,6 +41,7 @@ const closeForm = () => {
   document.body.classList.remove('modal-open');
   document.removeEventListener('keydown', onDocumentKeydown);
   form.reset();
+  resetImageEffects();
   pristine.reset();
 };
 
