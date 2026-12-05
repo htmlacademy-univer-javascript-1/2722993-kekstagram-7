@@ -1402,3 +1402,10 @@ main {
   font-size: 14px;
   line-height: 1.4;
 }
+
+.gallery-error {
+  grid-column: 1 / -1;
+  padding: 16px;
+  color: #fff;
+  background: #8f2934;
+}
