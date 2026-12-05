@@ -1,6 +1,9 @@
-import {createPhotos} from './data.js';
+import {getPhotos} from './api.js';
 import {renderThumbnails} from './thumbnails.js';
 import {openPicture} from './big-picture.js';
+import {showGalleryError} from './messages.js';
 import './upload-form.js';
 
-renderThumbnails(createPhotos(), openPicture);
+getPhotos()
+  .then((photos) => renderThumbnails(photos, openPicture))
+  .catch(showGalleryError);
