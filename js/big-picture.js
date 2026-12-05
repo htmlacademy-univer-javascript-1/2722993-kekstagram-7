@@ -1,3 +1,5 @@
+const COMMENTS_PER_BATCH = 5;
+
 const bigPicture = document.querySelector('.big-picture');
 const image = bigPicture.querySelector('.big-picture__img img');
 const caption = bigPicture.querySelector('.social__caption');
@@ -9,6 +11,9 @@ const commentTemplate = commentList.querySelector('.social__comment').cloneNode(
 const moreComments = bigPicture.querySelector('.comments-loader');
 const closeButton = bigPicture.querySelector('.big-picture__cancel');
 
+let currentComments = [];
+let shownComments = 0;
+
 const createComment = ({avatar, name, message}) => {
   const comment = commentTemplate.cloneNode(true);
   const author = comment.querySelector('.social__picture');
@@ -18,6 +23,15 @@ const createComment = ({avatar, name, message}) => {
   comment.querySelector('.social__text').textContent = message;
 
   return comment;
+};
+
+const showMoreComments = () => {
+  const batch = currentComments.slice(shownComments, shownComments + COMMENTS_PER_BATCH);
+  commentList.append(...batch.map(createComment));
+  shownComments += batch.length;
+
+  commentCounter.firstChild.textContent = `${shownComments} из `;
+  moreComments.classList.toggle('hidden', shownComments >= currentComments.length);
 };
 
 const closePicture = () => {
@@ -39,15 +53,17 @@ const openPicture = ({url, description, likes, comments}) => {
   caption.textContent = description;
   likesCount.textContent = likes;
   commentCount.textContent = comments.length;
-  commentList.replaceChildren(...comments.map(createComment));
-
-  commentCounter.classList.add('hidden');
-  moreComments.classList.add('hidden');
+  currentComments = comments;
+  shownComments = 0;
+  commentList.replaceChildren();
+  commentCounter.classList.remove('hidden');
+  showMoreComments();
   bigPicture.classList.remove('hidden');
   document.body.classList.add('modal-open');
   document.addEventListener('keydown', onDocumentKeydown);
 };
 
 closeButton.addEventListener('click', closePicture);
+moreComments.addEventListener('click', showMoreComments);
 
 export {openPicture};
