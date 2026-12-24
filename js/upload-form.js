@@ -108,7 +108,7 @@ form.addEventListener('submit', async (evt) => {
   try {
     await sendPhoto(new FormData(form));
     result = 'success';
-  } catch {
+  } catch (error) {
     result = 'error';
   } finally {
     submitButton.disabled = false;
