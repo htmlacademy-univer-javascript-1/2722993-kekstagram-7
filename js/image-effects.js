@@ -12,8 +12,8 @@ const EFFECTS = {
 const form = document.querySelector('.img-upload__form');
 const preview = form.querySelector('.img-upload__preview img');
 const scaleInput = form.querySelector('.scale__control--value');
-const smaller = form.querySelector('.scale__control--smaller');
-const bigger = form.querySelector('.scale__control--bigger');
+const zoomOutButton = form.querySelector('.scale__control--smaller');
+const zoomInButton = form.querySelector('.scale__control--bigger');
 const effects = form.querySelector('.effects__list');
 const level = form.querySelector('.img-upload__effect-level');
 const levelInput = form.querySelector('.effect-level__value');
@@ -55,8 +55,8 @@ slider.noUiSlider.on('update', ([value]) => {
   }
 });
 
-smaller.addEventListener('click', () => setScale(parseInt(scaleInput.value, 10) - SCALE_STEP));
-bigger.addEventListener('click', () => setScale(parseInt(scaleInput.value, 10) + SCALE_STEP));
+zoomOutButton.addEventListener('click', () => setScale(parseInt(scaleInput.value, 10) - SCALE_STEP));
+zoomInButton.addEventListener('click', () => setScale(parseInt(scaleInput.value, 10) + SCALE_STEP));
 effects.addEventListener('change', (evt) => applyEffect(evt.target.value));
 resetImageEffects();
 
