@@ -18,7 +18,9 @@ const showUploadMessage = (type) => {
     }
   }
 
-  button.addEventListener('click', closeMessage);
+  const onMessageButtonClick = () => closeMessage();
+
+  button.addEventListener('click', onMessageButtonClick);
   message.addEventListener('click', (evt) => {
     if (evt.target === message) {
       closeMessage();
