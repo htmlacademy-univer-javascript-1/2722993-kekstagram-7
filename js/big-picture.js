@@ -62,7 +62,10 @@ const openPicture = ({url, description, likes, comments}) => {
   document.addEventListener('keydown', onDocumentKeydown);
 };
 
-closeButton.addEventListener('click', closePicture);
-moreComments.addEventListener('click', showMoreComments);
+const onCloseButtonClick = () => closePicture();
+const onMoreCommentsClick = () => showMoreComments();
+
+closeButton.addEventListener('click', onCloseButtonClick);
+moreComments.addEventListener('click', onMoreCommentsClick);
 
 export {openPicture};
